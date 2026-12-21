@@ -12,23 +12,23 @@ export function ComfortHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-navy-deep text-on-navy shadow-[var(--shadow-md)]">
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2.5">
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-2">
         <a
           href="#main-content"
-          className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--navy-deep)]"
+          className="flex min-w-0 items-center gap-1.5 rounded-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--navy-deep)]"
         >
-          <Logo size={30} />
-          <span className="flex flex-col leading-none">
-            <span className="font-heading text-base font-medium italic tracking-tight">
+          <Logo size={26} />
+          <span className="min-w-0">
+            <span className="block truncate font-heading text-sm font-medium italic tracking-tight">
               Recovery Table Companion
             </span>
-            <span className="mt-0.5 font-body text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-on-navy-muted">
+            <span className="block truncate font-body text-[0.5rem] font-semibold uppercase tracking-[0.14em] text-on-navy-muted">
               eating well after a hospital stay
             </span>
           </span>
         </a>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <div
             role="radiogroup"
             aria-label="Text size"
@@ -45,7 +45,7 @@ export function ComfortHeader() {
                   aria-label={opt.aria}
                   onClick={() => setScale(opt.value)}
                   className={[
-                    'flex min-h-[var(--touch-min)] min-w-[var(--touch-min)] items-center justify-center px-2',
+                    'flex min-h-[var(--touch-min)] min-w-[var(--touch-min)] items-center justify-center px-1.5',
                     'font-body text-sm font-semibold transition-colors',
                     'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--gold)] focus-visible:ring-inset',
                     active ? 'bg-on-navy text-navy-deep' : 'bg-transparent text-on-navy hover:bg-navy-soft',
@@ -62,7 +62,7 @@ export function ComfortHeader() {
             aria-pressed={isHighContrast}
             onClick={toggleContrast}
             className={[
-              'flex min-h-[var(--touch-min)] items-center gap-1.5 rounded-full border px-3',
+              'flex min-h-[var(--touch-min)] items-center gap-1 rounded-full border px-2.5',
               'font-body text-sm font-semibold transition-colors',
               'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--navy-deep)]',
               isHighContrast

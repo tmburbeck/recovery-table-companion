@@ -39,7 +39,7 @@ export default function App() {
               <p className="font-body text-[0.7rem] font-bold uppercase tracking-[0.22em] text-[color:var(--gold)]">
                 Discharge guidance, translated
               </p>
-              <h1 className="mt-2.5 font-heading text-3xl font-normal leading-tight tracking-tight">
+              <h1 className="mt-2.5 break-words font-heading text-3xl font-normal leading-tight tracking-tight">
                 Know what to buy,{' '}
                 <span className="font-light italic text-on-navy-muted">and what to skip.</span>
               </h1>
@@ -101,5 +101,7 @@ export default function App() {
     </div>
   )
 }
+
+
 
 

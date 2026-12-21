@@ -26,13 +26,13 @@ export function ProtocolBar({ active, onToggle }: ProtocolBarProps) {
         {PROTOCOLS.map((protocol) => {
           const pressed = active.includes(protocol.id)
           return (
-            <li key={protocol.id}>
+            <li key={protocol.id} className="max-w-full">
               <button
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => onToggle(protocol.id)}
                 className={[
-                  'flex min-h-[var(--touch-min)] items-center gap-1.5 rounded-full border px-4',
+                  'flex min-h-[var(--touch-min)] max-w-full items-center gap-1.5 rounded-full border px-4',
                   'font-body text-sm font-semibold transition-colors',
                   'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2',
                   pressed
@@ -44,7 +44,7 @@ export function ProtocolBar({ active, onToggle }: ProtocolBarProps) {
                 <span aria-hidden="true" className="text-base leading-none">
                   {pressed ? '✓' : '+'}
                 </span>
-                <span>{protocol.name}</span>
+                <span className="truncate">{protocol.name}</span>
               </button>
             </li>
           )
@@ -58,4 +58,5 @@ export function ProtocolBar({ active, onToggle }: ProtocolBarProps) {
     </nav>
   )
 }
+
 
