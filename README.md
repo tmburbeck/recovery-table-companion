@@ -82,6 +82,18 @@ src/
 - **`prefers-reduced-motion`** respected
 - **No swipe-only gestures** — every action has an explicit button
 
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Category picker](docs/screenshots/01-category-picker.png) | ![Category picker alt](docs/screenshots/02-category-picker-alt.png) |
+| **Opening screen** — pick a discharge diet, then a grocery category | **Alternate category view** |
+| ![Portion plate](docs/screenshots/03-plate.png) | ![My list](docs/screenshots/04-list.png) |
+| **Portion Plate** — proportions adapt to active protocols | **My List** — persistent shopping checklist |
+| ![Fridge sheet](docs/screenshots/05-fridge-sheet.png) | |
+| **Fridge Sheet** — printable caregiver summary | |
+
 ## Run locally
 
 ```bash
@@ -110,3 +122,4 @@ This is a portfolio project with a curated demo dataset. Known next steps:
 ---
 
 _This is a portfolio/demonstration project. It is not medical advice — patients should follow their care team's instructions._
+
