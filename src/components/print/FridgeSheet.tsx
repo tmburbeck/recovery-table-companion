@@ -1,0 +1,142 @@
+import { PROTOCOLS } from '../../data/protocols'
+import { INGREDIENTS } from '../../data/ingredients'
+import type { GroceryItem } from '../../hooks/useGroceryList'
+import type { ProtocolId } from '../../data/types'
+import { evaluateItem } from '../../domain/evaluateItem'
+
+interface FridgeSheetProps {
+  activeProtocols: ProtocolId[]
+  groceryItems: GroceryItem[]
+}
+
+/* ==========================================================================
+   Caregiver "Fridge Sheet" — screen preview + @media print single page.
+   Shows active protocols, the user's saved list, and a concise set of
+   avoid/caution reminders drawn from the active protocols.
+   ========================================================================== */
+
+const STATUS_LABEL: Record<string, string> = {
+  safe: 'Safe',
+  caution: 'Limit',
+  avoid: 'Avoid',
+}
+
+export function FridgeSheet({ activeProtocols, groceryItems }: FridgeSheetProps) {
+  const activeProtocolNames = PROTOCOLS.filter((p) =>
+    activeProtocols.includes(p.id),
+  )
+
+  // Items the active protocols flag as avoid/caution — a short reminder list.
+  const reminders = INGREDIENTS.map((item) =>
+    evaluateItem(item, activeProtocols),
+  )
+    .filter((r) => r.status !== 'safe')
+    .sort((a, b) => (a.status === 'avoid' ? -1 : 1) - (b.status === 'avoid' ? -1 : 1))
+
+  return (
+    <section
+      aria-label="Fridge sheet"
+      className="fridge-sheet rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4"
+      style={{ borderWidth: 'var(--border-width)' }}
+    >
+      <div className="flex items-start justify-between gap-2 print:block">
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-ink">
+            Kitchen Fridge Sheet
+          </h2>
+          <p className="font-body text-sm text-ink-secondary">
+            Caregiver quick reference ·{' '}
+            {new Date().toLocaleDateString(undefined, {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="flex min-h-[var(--touch-min)] items-center rounded-md bg-ink px-3 font-body text-sm font-semibold text-canvas focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2 print:hidden"
+        >
+          Print
+        </button>
+      </div>
+
+      {/* Active protocols */}
+      <div className="mt-4">
+        <h3 className="font-body text-xs font-bold uppercase tracking-wide text-ink-secondary">
+          Active diet instructions
+        </h3>
+        {activeProtocolNames.length === 0 ? (
+          <p className="mt-1 font-body text-sm text-ink-secondary">
+            No protocols selected.
+          </p>
+        ) : (
+          <ul className="mt-1 space-y-1">
+            {activeProtocolNames.map((p) => (
+              <li key={p.id} className="font-body text-sm text-ink">
+                <strong>{p.name}.</strong> {p.summary}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Saved shopping list */}
+      <div className="mt-4">
+        <h3 className="font-body text-xs font-bold uppercase tracking-wide text-ink-secondary">
+          Saved swaps to buy
+        </h3>
+        {groceryItems.length === 0 ? (
+          <p className="mt-1 font-body text-sm text-ink-secondary">
+            No saved swaps yet.
+          </p>
+        ) : (
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {groceryItems.map((item) => (
+              <li
+                key={item.id}
+                className={[
+                  'font-body text-sm',
+                  item.checked
+                    ? 'text-ink-secondary line-through'
+                    : 'text-ink',
+                ].join(' ')}
+              >
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Reminders: avoid / limit foods for the active protocols */}
+      {activeProtocols.length > 0 && (
+        <div className="mt-4">
+          <h3 className="font-body text-xs font-bold uppercase tracking-wide text-ink-secondary">
+            Foods to avoid or limit
+          </h3>
+          <ul className="mt-1 space-y-1">
+            {reminders.slice(0, 12).map((r) => (
+              <li key={r.ingredient.id} className="font-body text-sm text-ink">
+                <strong>{r.ingredient.name}</strong> —{' '}
+                {STATUS_LABEL[r.status]}: {r.plainReason}
+              </li>
+            ))}
+          </ul>
+          {reminders.length > 12 && (
+            <p className="mt-1 font-body text-xs text-ink-secondary">
+              + {reminders.length - 12} more flagged items in the app.
+            </p>
+          )}
+        </div>
+      )}
+
+      <p className="mt-6 border-t border-border-subtle pt-2 font-body text-xs text-ink-secondary print:mt-4">
+        Generated by the Clinical Discharge &amp; Meal-Prep Visual Translator.
+        This is a summary of discharge guidance — follow your care team&apos;s
+        instructions.
+      </p>
+    </section>
+  )
+}

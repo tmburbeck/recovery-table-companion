@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Recovery Table Companion — a calm, accessible companion that translates hospital diet instructions into a grocery and meal-building guide for older patients and caregivers."
+    />
+    <meta name="theme-color" content="#14233A" />
+    <title>Recovery Table Companion — eating well after a hospital stay</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('cdt:comfort-prefs')
+          if (!raw) return
+          var prefs = JSON.parse(raw)
+          var root = document.documentElement
+          if (prefs && (prefs.scale === 'a+' || prefs.scale === 'a++')) {
+            root.setAttribute('data-scale', prefs.scale)
+          }
+          if (prefs && prefs.contrast === 'high') {
+            root.setAttribute('data-contrast', 'high')
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
