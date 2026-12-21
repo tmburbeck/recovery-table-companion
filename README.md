@@ -24,7 +24,7 @@ A typical discharge packet hands a patient a printed page of clinical diet rules
 ## What it does
 
 - **Comfort controls** — one-tap A / A+ / A++ text scaling and a High-Contrast Store Mode toggle in a sticky header. No digging into OS settings.
-- **USDA FoodData Central search** — type any grocery item to search USDA Branded foods (name + brand + UPC); nutrient values are mapped into the same protocol rules, so branded products evaluate like curated items. A Vercel serverless proxy keeps the API key server-side.
+- **USDA FoodData Central search** — type any grocery item to search Branded products (name + brand + UPC) plus generic Foundation and SR Legacy foods; nutrient values are mapped into the same protocol rules, so API results evaluate like curated items. A Vercel serverless proxy keeps the API key server-side.
 - **Voice search** — tap the mic to speak a food name (Web Speech API `SpeechRecognition`, Chrome/Edge). Hidden where unsupported; the transcript fills the search box so it can be edited before searching.
 - **Nine discharge diets** — 2g Sodium, Renal Low-Potassium, Low-FODMAP, Soft Diet, Full Liquid, Low-Fiber / Low-Residue, Consistent Carbohydrate, High Fiber, Low Fat / Low Cholesterol. Each shows a condition-focused subheader when active.
 - **Overlapping protocol engine** — select any combination; the app merges rules per grocery item with strictest-wins and flags genuine conflicts ("Soft Diet allows this, but 2g Sodium says avoid — follow the stricter guidance").
@@ -128,6 +128,7 @@ This is a portfolio project with a curated demo dataset. Known next steps:
 ---
 
 _This is a portfolio/demonstration project. It is not medical advice — patients should follow their care team's instructions._
+
 
 
 
