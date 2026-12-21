@@ -114,6 +114,10 @@ npm run preview   # production build at http://localhost:4173
 
 Vite 8 · React 19 · TypeScript · Tailwind CSS 4 · Vitest · Newsreader + Plus Jakarta Sans (self-hosted via Fontsource) · Web Speech API · inline SVG icons.
 
+## Known limitations
+
+This is a portfolio project with a curated demo dataset. The app currently has **no offline support** — it requires a network connection to load and to search USDA. Grocery-store reception can be spotty; offline caching via a service worker is listed under Future work below.
+
 ## Future work
 
 This is a portfolio project with a curated demo dataset. Known next steps:
@@ -128,6 +132,7 @@ This is a portfolio project with a curated demo dataset. Known next steps:
 ---
 
 _This is a portfolio/demonstration project. It is not medical advice — patients should follow their care team's instructions._
+
 
 
 
