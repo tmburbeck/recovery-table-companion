@@ -87,9 +87,11 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
             <h3 className="font-heading text-xl font-semibold leading-tight tracking-tight text-ink">
               {ingredient.name}
             </h3>
-            {ingredient.servingSize && (
-              <p className="mt-0.5 font-body text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-ink-tertiary">
-                per {ingredient.servingSize}
+            {(ingredient.brand || ingredient.servingSize) && (
+              <p className="mt-0.5 truncate font-body text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-ink-tertiary">
+                {ingredient.brand ?? ''}
+                {ingredient.brand && ingredient.servingSize ? ' · ' : ''}
+                {ingredient.servingSize ? `per ${ingredient.servingSize}` : ''}
               </p>
             )}
           </div>
@@ -214,3 +216,4 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
     </article>
   )
 }
+

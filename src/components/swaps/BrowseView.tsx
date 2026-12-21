@@ -5,6 +5,8 @@ import { evaluateItem } from '../../domain/evaluateItem'
 import type { ProtocolId } from '../../data/types'
 import { SwapCard } from './SwapCard'
 import { CategoryPicker } from './CategoryPicker'
+import { useFoodSearch } from '../../hooks/useFoodSearch'
+import { useVoiceSearch } from '../../hooks/useVoiceSearch'
 
 interface BrowseViewProps {
   activeProtocols: ProtocolId[]
@@ -18,28 +20,34 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
 
   const hasQuery = query.trim().length > 0
 
+  // Curated local filter (used when there's no search query)
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
     return INGREDIENTS.filter((item) => {
       if (!hasQuery && category !== null && item.category !== category) return false
-      if (!q) return true
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
-      )
+      return true
     })
-  }, [query, category, hasQuery])
+  }, [category, hasQuery])
 
-  const results = useMemo(
+  const localResults = useMemo(
     () => filtered.map((item) => evaluateItem(item, activeProtocols)),
     [filtered, activeProtocols],
   )
 
+  // USDA search (used when there IS a query)
+  const { results: usdaIngredients, loading, error } = useFoodSearch(query)
+  const voice = useVoiceSearch()
+
+  const usdaResults = useMemo(
+    () => usdaIngredients.map((item) => evaluateItem(item, activeProtocols)),
+    [usdaIngredients, activeProtocols],
+  )
+
   const showPicker = !hasQuery && !entered
+  const shownResults = hasQuery ? usdaResults : localResults
 
   return (
     <section aria-label="Grocery aisle lookup">
-      {/* Search — always available; typing bypasses the category picker */}
+      {/* Search — typing triggers USDA search */}
       <div className="mb-4">
         <label
           htmlFor="grocery-search"
@@ -47,50 +55,83 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
         >
           Search groceries
         </label>
-        <input
-          id="grocery-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="e.g. soup, banana, bread"
-          className="min-h-[var(--touch-min)] w-full rounded-[var(--radius-md)] border border-border-subtle bg-surface px-4 font-body text-base text-ink shadow-[var(--shadow-sm)] placeholder:text-ink-tertiary focus-visible:border-copper focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)]"
-          style={{ borderWidth: 'var(--border-width)' }}
-        />
+        <div className="flex items-center gap-2">
+          <input
+            id="grocery-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="e.g. chicken noodle soup, bananas"
+            className="min-h-[var(--touch-min)] w-full rounded-[var(--radius-md)] border border-border-subtle bg-surface px-4 font-body text-base text-ink shadow-[var(--shadow-sm)] placeholder:text-ink-tertiary focus-visible:border-copper focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)]"
+            style={{ borderWidth: 'var(--border-width)' }}
+          />
+          {voice.supported && (
+            <button
+              type="button"
+              aria-label={voice.listening ? 'Stop voice search' : 'Search by voice'}
+              aria-pressed={voice.listening}
+              onClick={() =>
+                voice.listening
+                  ? voice.stop()
+                  : voice.start((text) => setQuery(text))
+              }
+              className={[
+                'flex min-h-[var(--touch-min)] min-w-[var(--touch-min)] shrink-0 items-center justify-center rounded-[var(--radius-md)] border shadow-[var(--shadow-sm)] transition-colors',
+                'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2',
+                voice.listening
+                  ? 'border-accent bg-accent text-white'
+                  : 'border-border-subtle bg-surface text-ink hover:border-copper',
+              ].join(' ')}
+              style={{ borderWidth: 'var(--border-width)' }}
+            >
+              <span aria-hidden="true" className="text-lg leading-none">
+                {voice.listening ? '⏹' : '🎤'}
+              </span>
+            </button>
+          )}
+        </div>
+        {voice.error && (
+          <p className="mt-1.5 font-body text-xs text-avoid">{voice.error}</p>
+        )}
+        {voice.listening && (
+          <p className="mt-1.5 font-body text-xs text-ink-secondary">
+            Listening — say a food name, then tap the mic to stop.
+          </p>
+        )}
       </div>
 
-      {/* Show category picker OR category filter chips + results */}
       {showPicker ? (
         <CategoryPicker onPick={(c) => { setCategory(c); setEntered(true) }} />
       ) : (
         <>
-          {/* Category filter chips */}
-          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-            {['All', ...INGREDIENT_CATEGORIES].map((cat) => {
-              const pressed = cat === 'All' ? category === null : category === cat
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => {
-                    setCategory(cat === 'All' ? null : cat)
-                    setEntered(true)
-                    setQuery('')
-                  }}
-                  className={[
-                    'min-h-[var(--touch-min)] rounded-full border px-3 font-body text-sm font-semibold transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2',
-                    pressed
-                      ? 'border-navy bg-navy text-on-navy shadow-[var(--shadow-sm)]'
-                      : 'border-border-subtle bg-surface text-ink hover:border-copper',
-                  ].join(' ')}
-                  style={{ borderWidth: 'var(--border-width)' }}
-                >
-                  {cat}
-                </button>
-              )
-            })}
-          </div>
+          {!hasQuery && (
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+              {['All', ...INGREDIENT_CATEGORIES].map((cat) => {
+                const pressed = cat === 'All' ? category === null : category === cat
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={pressed}
+                    onClick={() => {
+                      setCategory(cat === 'All' ? null : cat)
+                      setEntered(true)
+                    }}
+                    className={[
+                      'min-h-[var(--touch-min)] rounded-full border px-3 font-body text-sm font-semibold transition-colors',
+                      'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2',
+                      pressed
+                        ? 'border-navy bg-navy text-on-navy shadow-[var(--shadow-sm)]'
+                        : 'border-border-subtle bg-surface text-ink hover:border-copper',
+                    ].join(' ')}
+                    style={{ borderWidth: 'var(--border-width)' }}
+                  >
+                    {cat}
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
           {/* Active protocol subheaders */}
           {activeProtocols.length > 0 && (
@@ -107,25 +148,28 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
             </div>
           )}
 
-          {/* Result count */}
+          {/* Status line */}
           <p className="mb-3 font-body text-sm text-ink-tertiary" aria-live="polite">
-            {results.length} {results.length === 1 ? 'item' : 'items'}
-            {category !== null ? ` in ${category}` : ''}
-            {hasQuery ? ` matching “${query}”` : ''}
+            {hasQuery
+              ? loading
+                ? `Searching USDA for “${query}”…`
+                : error
+                  ? error
+                  : `${shownResults.length} ${shownResults.length === 1 ? 'result' : 'results'} from USDA for “${query}”`
+              : `${shownResults.length} ${shownResults.length === 1 ? 'item' : 'items'}${category !== null ? ` in ${category}` : ''}`}
           </p>
 
-          {/* Cards or empty state */}
           {activeProtocols.length === 0 ? (
             <p className="rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 text-ink-secondary">
               Select a diet protocol above to see guidance for each grocery item.
             </p>
-          ) : results.length === 0 ? (
+          ) : shownResults.length === 0 && !loading ? (
             <p className="rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 text-ink-secondary">
-              No items match. Try a different search or category.
+              {hasQuery ? 'No foods match that search. Try a different term.' : 'No items match. Try a different search or category.'}
             </p>
           ) : (
             <div className="space-y-4">
-              {results.map((result) => (
+              {shownResults.map((result) => (
                 <SwapCard
                   key={result.ingredient.id}
                   result={result}
@@ -139,5 +183,4 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
     </section>
   )
 }
-
 

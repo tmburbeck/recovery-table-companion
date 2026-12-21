@@ -77,6 +77,8 @@ export interface Ingredient {
   category: string
   /** Optional serving size the nutrient figures refer to. */
   servingSize?: string
+  /** Optional brand/owner (USDA Branded foods). */
+  brand?: string
   /** Approximate nutrient figures per serving (optional, for detail view). */
   nutrients?: {
     sodiumMg?: number
@@ -110,6 +112,7 @@ export interface EvaluationResult {
   /** Swaps filtered/annotated for the active protocols (best-first). */
   swaps: SafeSwap[]
 }
+
 
 
 
