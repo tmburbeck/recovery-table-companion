@@ -47,7 +47,10 @@ export default async function handler(req: HandlerRequest, res: HandlerResponse)
   const url = new URL('https://api.nal.usda.gov/fdc/v1/foods/search')
   url.searchParams.set('api_key', key)
   url.searchParams.set('query', query.trim())
-  url.searchParams.set('dataType', 'Branded')
+  // Search all relevant data types: Branded (packaged) + generic foods
+  url.searchParams.append('dataType', 'Branded')
+  url.searchParams.append('dataType', 'Foundation')
+  url.searchParams.append('dataType', 'SR Legacy')
   url.searchParams.set('pageSize', '25')
 
   try {
@@ -71,3 +74,4 @@ export default async function handler(req: HandlerRequest, res: HandlerResponse)
     res.status(502).json({ error: 'USDA request failed' })
   }
 }
+
