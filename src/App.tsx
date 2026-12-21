@@ -29,9 +29,6 @@ export default function App() {
         Skip to main content
       </a>
       <ComfortHeader />
-      {tab === 'swaps' && (
-        <ProtocolBar active={activeProtocols} onToggle={toggleProtocol} />
-      )}
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl pb-28">
         {tab === 'swaps' && (
           <>
@@ -49,6 +46,7 @@ export default function App() {
                 discharge diet — and a concrete swap if it doesn&apos;t.
               </p>
             </section>
+            <ProtocolBar active={activeProtocols} onToggle={toggleProtocol} />
             <div className="px-4 pt-5">
               <BrowseView activeProtocols={activeProtocols} onAddSwap={grocery.add} />
             </div>
@@ -101,8 +99,3 @@ export default function App() {
     </div>
   )
 }
-
-
-
-
-

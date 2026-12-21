@@ -31,8 +31,6 @@ const STATUS_META = {
   },
 } as const
 
-/** Distinct geometric icon per status. Glyph strokes use the badge color
- *  (passed as `knockout`) so it reads as a cut-out against the solid badge. */
 function StatusIcon({ status, knockout }: { status: EvaluationResult['status']; knockout: string }) {
   if (status === 'safe') {
     return (
@@ -112,6 +110,7 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
           </p>
         )}
 
+        {/* Swap panel: for caution/avoid items with a concrete replacement */}
         {swaps.length > 0 && (
           <div className={`mt-4 rounded-[var(--radius-sm)] ${meta.tint} p-3.5`}>
             <p className="font-body text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-accent">
@@ -133,6 +132,23 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
                 Add to list
               </button>
             )}
+          </div>
+        )}
+
+        {/* SAFE item with no swap — add the item itself to the list */}
+        {status === 'safe' && swaps.length === 0 && onAddSwap && (
+          <div className={`mt-4 flex items-center justify-between gap-3 rounded-[var(--radius-sm)] ${meta.tint} px-3.5 py-3`}>
+            <p className="font-body text-sm font-medium text-ink">
+              Fits your diet — add it to your list.
+            </p>
+            <button
+              type="button"
+              onClick={() => onAddSwap(ingredient.name)}
+              className="flex min-h-[var(--touch-min)] shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 font-body text-sm font-semibold text-canvas shadow-[var(--shadow-sm)] transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2"
+            >
+              <span aria-hidden="true">＋</span>
+              Add to list
+            </button>
           </div>
         )}
 
@@ -198,4 +214,3 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
     </article>
   )
 }
-
