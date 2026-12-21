@@ -16,7 +16,7 @@ A typical discharge packet hands a patient a printed page of clinical diet rules
 |---|---|
 | Dense clinical prose, 10–11px type | Plain-language, 18–22px dynamic root scale |
 | Color PDF that fails under glare | Calm palette + one-tap High-Contrast Store Mode |
-| One condition at a time | 8-protocol engine — strictest rule wins, conflicts surfaced |
+| One condition at a time | 9-protocol engine — strictest rule wins, conflicts surfaced |
 | Generic "limit sodium" advice | Per-item verdict: SAFE SWAP / LIMIT / AVOID + a concrete swap |
 | Have to remember what the dietitian said | Read Aloud button (Web Speech API) |
 | A page you lose | Persistent grocery list + printable one-page Fridge Sheet |
@@ -24,7 +24,7 @@ A typical discharge packet hands a patient a printed page of clinical diet rules
 ## What it does
 
 - **Comfort controls** — one-tap A / A+ / A++ text scaling and a High-Contrast Store Mode toggle in a sticky header. No digging into OS settings.
-- **Eight discharge diets** — 2g Sodium, Renal Low-Potassium, Low-FODMAP, Soft Diet, Full Liquid, Low-Fiber / Low-Residue, Consistent Carbohydrate, High Fiber. Each shows a condition-focused subheader when active.
+- **Nine discharge diets** — 2g Sodium, Renal Low-Potassium, Low-FODMAP, Soft Diet, Full Liquid, Low-Fiber / Low-Residue, Consistent Carbohydrate, High Fiber, Low Fat / Low Cholesterol. Each shows a condition-focused subheader when active.
 - **Overlapping protocol engine** — select any combination; the app merges rules per grocery item with strictest-wins and flags genuine conflicts ("Soft Diet allows this, but 2g Sodium says avoid — follow the stricter guidance").
 - **Triple-encoded status cards** — never color alone: color + distinct geometric SVG icon + uppercase text badge (SAFE SWAP / LIMIT / CHECK / AVOID).
 - **Progressive disclosure** — card face shows name, plain-language reason, and the primary safe swap; "For caregivers" expands clinical detail (mg thresholds, per-protocol notes, preparation tips).
@@ -41,7 +41,7 @@ Clinical logic is pure and decoupled from UI.
 src/
   data/
     types.ts             # Protocol, Ingredient, ProtocolRule, SafeSwap, EvaluationResult
-    protocols.ts         # 8 discharge diets + subheaders
+    protocols.ts         # 9 discharge diets + subheaders
     ingredients.base.ts  # 40 curated grocery items (original 4 protocols)
     ingredients.extra.ts # Rules for the 4 added protocols + full-liquid swaps
     ingredients.ts       # Merge shim (no circular imports)
@@ -121,6 +121,7 @@ This is a portfolio project with a curated demo dataset. Known next steps:
 ---
 
 _This is a portfolio/demonstration project. It is not medical advice — patients should follow their care team's instructions._
+
 
 
 

@@ -80,7 +80,15 @@ export const PROTOCOLS: Protocol[] = [
       'A high-fiber diet targets 25–35 g of fiber per day from whole grains, legumes, fruits, vegetables, nuts, and seeds. It softens stool, feeds beneficial gut bacteria, and helps lower cholesterol. It should be built up gradually with adequate fluids, and it is not appropriate during acute bowel inflammation or narrowing.',
     defaultStatus: 'safe',
   },
-]
+  {
+    id: 'low-fat-cholesterol',
+    name: 'Low Fat / Low Cholesterol',
+    summary: 'Limit saturated fat and cholesterol to protect your heart.',
+    subheader: 'Used to manage high cholesterol, heart disease, or pancreatitis — limits saturated fat and dietary cholesterol.',
+    clinicalNote:
+      'A low-fat, low-cholesterol diet limits saturated fat (under ~7% of calories), trans fat, and dietary cholesterol (under ~200 mg/day), and emphasizes lean proteins, fruits, vegetables, and whole grains. It is used for high cholesterol, coronary artery disease, and sometimes pancreatitis or gallbladder disease.',
+    defaultStatus: 'safe',
+  },]
 
 /** Fast lookup by protocol id. */
 export const PROTOCOL_BY_ID: Record<ProtocolId, Protocol> = Object.fromEntries(
@@ -89,3 +97,4 @@ export const PROTOCOL_BY_ID: Record<ProtocolId, Protocol> = Object.fromEntries(
 
 /** Ordered list of protocol ids for stable UI rendering. */
 export const PROTOCOL_IDS: ProtocolId[] = PROTOCOLS.map((p) => p.id)
+

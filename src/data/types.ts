@@ -13,6 +13,7 @@ export type ProtocolId =
   | 'low-fiber'
   | 'diabetic-carb'
   | 'high-fiber'
+  | 'low-fat-cholesterol'
 
 export interface Protocol {
   id: ProtocolId
@@ -109,6 +110,7 @@ export interface EvaluationResult {
   /** Swaps filtered/annotated for the active protocols (best-first). */
   swaps: SafeSwap[]
 }
+
 
 
 

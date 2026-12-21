@@ -284,3 +284,49 @@ export const FULL_LIQUID_SWAPS: Record<string, string> = {
   'potato-chips': 'Not appropriate — try cream of potato soup instead',
   cookies: 'Blend cookies with milk into a smooth shake',
 }
+
+/* ==========================================================================
+   Rules for the Low Fat / Low Cholesterol protocol.
+   Focus: saturated fat, trans fat, dietary cholesterol, fried foods.
+   ========================================================================== */
+
+export const LOW_FAT_RULES: Record<string, { s: 'safe' | 'caution' | 'avoid'; r: string; d: string }> = {
+  'canned-chicken-noodle-soup': { s: 'safe', r: 'Low in fat.', d: '~2 g fat per cup; mostly broth and noodles.' },
+  'low-sodium-chicken-broth': { s: 'safe', r: 'Fat-free.', d: '<0.5 g fat per cup.' },
+  'deli-turkey': { s: 'caution', r: 'Choose lean turkey breast; avoid high-fat deli meats.', d: '~2 g fat per 2 oz lean breast; more in dark or processed meats.' },
+  'instant-ramen': { s: 'avoid', r: 'Fried noodles are high in saturated fat.', d: '~14 g fat per packet, much of it saturated.' },
+  'saltine-crackers': { s: 'safe', r: 'Low in fat.', d: '~2 g fat per 5 crackers.' },
+  'canned-peaches': { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  banana: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  apple: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  blueberries: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  broccoli: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  'green-beans': { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  spinach: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  potato: { s: 'safe', r: 'Fat-free when baked or boiled; avoid frying.', d: '~0.2 g fat per medium baked potato.' },
+  tomato: { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  'white-rice': { s: 'safe', r: 'Fat-free.', d: '~0.4 g fat per 1/2 cup.' },
+  'whole-wheat-bread': { s: 'safe', r: 'Low in fat.', d: '~1 g fat per slice.' },
+  'sourdough-bread': { s: 'safe', r: 'Low in fat.', d: '~0.8 g fat per slice.' },
+  oatmeal: { s: 'safe', r: 'Low in fat; soluble fiber helps cholesterol.', d: '~2 g fat per 1/2 cup.' },
+  pasta: { s: 'safe', r: 'Low in fat when served without creamy sauce.', d: '~1 g fat per 1/2 cup.' },
+  'brown-rice': { s: 'safe', r: 'Low in fat.', d: '~1 g fat per 1/2 cup.' },
+  milk: { s: 'caution', r: 'Use 1% or skim instead of 2% or whole.', d: '~5 g fat per cup 2%; ~0.2 g skim.' },
+  'lactose-free-milk': { s: 'caution', r: 'Choose low-fat lactose-free milk.', d: 'Fat depends on the milk it is made from.' },
+  'cheddar-cheese': { s: 'avoid', r: 'Cheese is high in saturated fat and cholesterol.', d: '~9 g fat per oz, ~6 g saturated; ~28 mg cholesterol.' },
+  'yogurt-plain': { s: 'caution', r: 'Choose nonfat or low-fat yogurt.', d: '~8 g fat per cup whole-milk yogurt; ~0 g nonfat.' },
+  butter: { s: 'avoid', r: 'Butter is high in saturated fat and cholesterol.', d: '~7 g saturated fat and ~30 mg cholesterol per tbsp.' },
+  'fresh-turkey-breast': { s: 'safe', r: 'Lean protein — no skin.', d: '~1 g fat per 3 oz skinless.' },
+  'chicken-breast': { s: 'safe', r: 'Lean protein — remove skin.', d: '~3 g fat per 3 oz skinless.' },
+  'canned-tuna': { s: 'safe', r: 'Lean fish — choose water-packed.', d: '~1 g fat per 3 oz in water.' },
+  eggs: { s: 'caution', r: 'Egg yolks are high in cholesterol — limit to a few per week.', d: '~186 mg cholesterol per egg.' },
+  bacon: { s: 'avoid', r: 'Bacon is high in saturated fat and sodium.', d: '~6 g fat per 2 slices, ~2 g saturated.' },
+  'potato-chips': { s: 'avoid', r: 'Fried snack — high in fat.', d: '~10 g fat per oz.' },
+  'chocolate-bar': { s: 'avoid', r: 'Milk chocolate is high in saturated fat.', d: '~9 g fat per oz, ~5 g saturated.' },
+  cookies: { s: 'caution', r: 'Store-bought cookies often contain trans or saturated fat.', d: '~7 g fat per 2 cookies.' },
+  'ice-cream': { s: 'avoid', r: 'High in saturated fat.', d: '~7 g fat per 1/2 cup, ~4 g saturated.' },
+  'orange-juice': { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  coffee: { s: 'safe', r: 'Fat-free when black.', d: '0 g fat.' },
+  'soda-cola': { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+  'tomato-juice': { s: 'safe', r: 'Fat-free.', d: '0 g fat.' },
+}
