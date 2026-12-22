@@ -19,18 +19,19 @@
   /* ---- Ink ---- */
   --ink-primary: #1B2E4B;
   --ink-secondary: #46587A;
-  --ink-tertiary: #74829C;
+  --ink-tertiary: #5A6780;
   --border-subtle: #D8D3C6;
   --border-strong: #B6AE99;
 
   /* ---- Brand accents ---- */
-  --accent: #B5542F;               /* Terracotta */
+  --accent: #A54A28;               /* Terracotta */
   --accent-soft: #F4E4DB;
   --accent-ink: #7E3A1F;
   --copper: #CB7A4C;               /* Lighter terracotta — borders, rules, hover */
   --copper-soft: #F0DCCF;
   --gold: #B8862F;
   --gold-soft: #F5EBD5;
+  --on-dark-highlight: #D4A24C;   /* focus rings and accents on navy */
   --sage: #8EB6B1;                 /* Muted sage-teal — balance accent */
   --sage-soft: #DCE9E7;
   --sage-ink: #3D5F5B;
@@ -45,9 +46,9 @@
 
   /* ---- Plate illustration ---- */
   --plate-rim: #D8D3C6;
-  --plate-veg: #6BA39A;            /* Sage veg */
+  --plate-veg: #3F7068;            /* Sage veg */
   --plate-protein: #1B2E4B;        /* Navy protein */
-  --plate-starch: #CB7A4C;         /* Copper starch */
+  --plate-starch: #9C5129;         /* Copper starch */
   --plate-empty: #EFE9DC;
 
   /* ---- Typography ---- */
@@ -106,6 +107,7 @@
   --copper-soft: #EDEDED;
   --gold: #000000;
   --gold-soft: #EDEDED;
+  --on-dark-highlight: #FFD400;
   --sage: #000000;
   --sage-soft: #EDEDED;
   --sage-ink: #000000;

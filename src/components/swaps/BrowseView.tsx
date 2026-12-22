@@ -51,7 +51,7 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
       <div className="mb-4">
         <label
           htmlFor="grocery-search"
-          className="mb-1 block font-body text-[0.7rem] font-bold uppercase tracking-[0.22em] text-ink-tertiary"
+          className="mb-1 block font-body text-[0.75rem] font-bold uppercase tracking-[0.22em] text-ink-tertiary"
         >
           Search groceries
         </label>
@@ -91,7 +91,7 @@ export function BrowseView({ activeProtocols, onAddSwap }: BrowseViewProps) {
           )}
         </div>
         {voice.error && (
-          <p className="mt-1.5 font-body text-xs text-avoid">{voice.error}</p>
+          <p role="alert" className="mt-1.5 font-body text-xs text-avoid">{voice.error}</p>
         )}
         {voice.listening && (
           <p className="mt-1.5 font-body text-xs text-ink-secondary">

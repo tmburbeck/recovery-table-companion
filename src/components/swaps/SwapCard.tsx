@@ -88,14 +88,14 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
               {ingredient.name}
             </h3>
             {(ingredient.brand || ingredient.servingSize) && (
-              <p className="mt-0.5 truncate font-body text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-ink-tertiary">
+              <p className="mt-0.5 truncate font-body text-[0.75rem] font-semibold uppercase tracking-[0.15em] text-ink-tertiary">
                 {ingredient.brand ?? ''}
                 {ingredient.brand && ingredient.servingSize ? ' · ' : ''}
                 {ingredient.servingSize ? `per ${ingredient.servingSize}` : ''}
               </p>
             )}
           </div>
-          <span className={`flex shrink-0 items-center gap-1.5 rounded-full ${meta.badge} px-2.5 py-1 font-body text-[0.6875rem] font-bold tracking-wider`}>
+          <span className={`flex shrink-0 items-center gap-1.5 rounded-full ${meta.badge} px-2.5 py-1 font-body text-[0.75rem] font-bold tracking-wider`}>
             <StatusIcon status={status} knockout={KNOCKOUT[status]} />
             {meta.label}
           </span>
@@ -115,7 +115,7 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
         {/* Swap panel: for caution/avoid items with a concrete replacement */}
         {swaps.length > 0 && (
           <div className={`mt-4 rounded-[var(--radius-sm)] ${meta.tint} p-3.5`}>
-            <p className="font-body text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-accent">
+            <p className="font-body text-[0.75rem] font-bold uppercase tracking-[0.15em] text-accent">
               Safe swap
             </p>
             <p className="mt-1 font-heading text-lg font-medium leading-snug text-ink">
@@ -182,7 +182,7 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
 
         {expanded && (
           <div id={detailId} className="mt-4 rounded-[var(--radius-sm)] border border-border-subtle bg-canvas/60 p-4" style={{ borderWidth: 'var(--border-width)' }}>
-            <p className="font-body text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-ink-tertiary">
+            <p className="font-body text-[0.75rem] font-bold uppercase tracking-[0.15em] text-ink-tertiary">
               For caregivers
             </p>
             <pre className="mt-1.5 whitespace-pre-wrap font-body text-sm leading-relaxed text-ink">
@@ -195,7 +195,7 @@ export function SwapCard({ result, onAddSwap }: SwapCardProps) {
             )}
             {swaps.length > 1 && (
               <div className="mt-3">
-                <p className="font-body text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-ink-tertiary">
+                <p className="font-body text-[0.75rem] font-bold uppercase tracking-[0.15em] text-ink-tertiary">
                   Other swaps
                 </p>
                 <ul className="mt-1 list-disc space-y-1 pl-5 font-body text-sm text-ink">

@@ -19,6 +19,8 @@ type UsdaFood = {
   gtinUpc?: string
   dataType?: string
   foodNutrients?: UsdaNutrient[]
+  servingSize?: number
+  servingSizeUnit?: string
 }
 
 interface HandlerRequest {
@@ -68,6 +70,8 @@ export default async function handler(req: HandlerRequest, res: HandlerResponse)
       gtinUpc: f.gtinUpc,
       dataType: f.dataType,
       foodNutrients: f.foodNutrients,
+      servingSize: f.servingSize,
+      servingSizeUnit: f.servingSizeUnit,
     }))
     res.status(200).json({ foods })
   } catch (e) {
