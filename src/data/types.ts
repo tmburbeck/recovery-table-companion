@@ -3,7 +3,7 @@
    Pure data shapes shared by the datasets and the evaluation engine.
    ========================================================================== */
 
-/** The four discharge protocols in the curated dataset. */
+/** The nine discharge protocols in the curated dataset. */
 export type ProtocolId =
   | 'sodium-2g'
   | 'renal-low-potassium'

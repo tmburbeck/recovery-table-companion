@@ -14,6 +14,12 @@ export default function App() {
   const [tab, setTab] = useState<TabId>('swaps')
   const [cartOpen, setCartOpen] = useState(false)
   const grocery = useGroceryList()
+  const [announcement, setAnnouncement] = useState('')
+
+  const addToList = (name: string) => {
+    grocery.add(name)
+    setAnnouncement(`${name} is on your list.`)
+  }
 
   const toggleProtocol = (id: ProtocolId) =>
     setActiveProtocols((prev) =>
@@ -28,12 +34,13 @@ export default function App() {
       >
         Skip to main content
       </a>
+      <p role="status" className="sr-only">{announcement}</p>
       <ComfortHeader />
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl pb-28">
         {tab === 'swaps' && (
           <>
             <section className="bg-navy px-5 pb-6 pt-7 text-on-navy">
-              <p className="font-body text-[0.7rem] font-bold uppercase tracking-[0.22em] text-[color:var(--gold)]">
+              <p className="font-body text-[0.75rem] font-bold uppercase tracking-[0.22em] text-[color:var(--on-dark-highlight)]">
                 Discharge guidance, translated
               </p>
               <h1 className="mt-2.5 break-words font-heading text-3xl font-normal leading-tight tracking-tight">
@@ -48,7 +55,7 @@ export default function App() {
             </section>
             <ProtocolBar active={activeProtocols} onToggle={toggleProtocol} />
             <div className="px-4 pt-5">
-              <BrowseView activeProtocols={activeProtocols} onAddSwap={grocery.add} />
+              <BrowseView activeProtocols={activeProtocols} onAddSwap={addToList} />
             </div>
           </>
         )}
@@ -60,7 +67,7 @@ export default function App() {
         {tab === 'cart' && (
           <section aria-label="My list" className="px-4 py-6">
             <header className="mb-4">
-              <p className="font-body text-[0.7rem] font-bold uppercase tracking-[0.22em] text-accent">
+              <p className="font-body text-[0.75rem] font-bold uppercase tracking-[0.22em] text-accent">
                 Shopping checklist
               </p>
               <h2 className="mt-2 font-heading text-3xl font-medium text-ink">My List</h2>

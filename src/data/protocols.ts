@@ -1,7 +1,7 @@
 import type { Protocol, ProtocolId } from './types'
 
 /* ==========================================================================
-   Clinical protocols — the eight discharge diets in the curated dataset.
+   Clinical protocols — the nine discharge diets in the curated dataset.
    `subheader` explains which conditions the diet manages; it's shown above
    results when the protocol is selected. `defaultStatus` is the fallback
    when an item has no explicit rule (safe = no concern identified).

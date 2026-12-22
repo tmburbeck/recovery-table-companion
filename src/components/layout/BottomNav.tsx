@@ -58,8 +58,8 @@ export function BottomNav({ active, onChange, cartCount }: BottomNavProps) {
                 onClick={() => onChange(tab.id)}
                 className={[
                   'relative flex min-h-[var(--touch-min)] w-full flex-col items-center justify-center gap-0.5 py-2',
-                  'font-body text-[0.6875rem] font-semibold uppercase tracking-wide transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-inset',
+                  'font-body text-[0.75rem] font-semibold uppercase tracking-wide transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--on-dark-highlight)] focus-visible:ring-inset',
                   isActive ? 'text-on-navy' : 'text-on-navy-muted hover:text-on-navy',
                 ].join(' ')}
               >
@@ -68,13 +68,13 @@ export function BottomNav({ active, onChange, cartCount }: BottomNavProps) {
                 {tab.id === 'cart' && cartCount > 0 && (
                   <span
                     aria-label={`${cartCount} items on list`}
-                    className="absolute right-[calc(50%-1.5rem)] top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 font-body text-navy-deep text-[0.65rem] font-bold text-white"
+                    className="absolute right-[calc(50%-1.5rem)] top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[color:var(--on-dark-highlight)] px-1 font-body text-[0.75rem] font-bold text-navy-deep"
                   >
                     {cartCount}
                   </span>
                 )}
                 {isActive && (
-                  <span aria-hidden="true" className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-gold" />
+                  <span aria-hidden="true" className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-[color:var(--on-dark-highlight)]" />
                 )}
               </button>
             </li>

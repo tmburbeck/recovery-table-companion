@@ -94,7 +94,7 @@ export function CartDrawer({
                     type="button"
                     role="checkbox"
                     aria-checked={item.checked}
-                    aria-label={`${item.checked ? 'Uncheck' : 'Check'} ${item.name}`}
+                    aria-label={item.name}
                     onClick={() => onToggle(item.id)}
                     className={[
                       'flex h-[var(--touch-min)] w-[var(--touch-min)] shrink-0 items-center justify-center rounded-md border-2',
@@ -121,7 +121,10 @@ export function CartDrawer({
                   <button
                     type="button"
                     aria-label={`Remove ${item.name}`}
-                    onClick={() => onRemove(item.id)}
+                    onClick={() => {
+                      onRemove(item.id)
+                      containerRef.current?.focus()
+                    }}
                     className="flex min-h-[var(--touch-min)] min-w-[var(--touch-min)] items-center justify-center rounded-md border border-border-subtle bg-surface font-body text-lg text-ink-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2"
                     style={{ borderWidth: 'var(--border-width)' }}
                   >
@@ -132,7 +135,10 @@ export function CartDrawer({
             </ul>
             <button
               type="button"
-              onClick={onClear}
+              onClick={() => {
+                onClear()
+                containerRef.current?.focus()
+              }}
               className="mt-4 flex min-h-[var(--touch-min)] items-center rounded-md border border-border-subtle bg-surface px-3 font-body text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2"
               style={{ borderWidth: 'var(--border-width)' }}
             >

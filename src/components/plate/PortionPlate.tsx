@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import type { ProtocolId } from '../../data/types'
 
 interface PortionPlateProps {
@@ -78,7 +78,6 @@ function slicePath(cx: number, cy: number, r: number, start: number, end: number
 export function PortionPlate({ activeProtocols }: PortionPlateProps) {
   const segments = segmentsFor(activeProtocols)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
-  const descId = useId()
 
   let cursor = -Math.PI / 2
   const slices = segments.map((seg) => {
@@ -96,9 +95,6 @@ export function PortionPlate({ activeProtocols }: PortionPlateProps) {
   })
 
   const selected = segments.find((s) => s.key === selectedKey) ?? null
-  const srDescription = segments
-    .map((s) => `${s.label}: about ${Math.round(s.fraction * 100)} percent of the plate. ${s.guidance}`)
-    .join(' ')
 
   return (
     <section aria-label="Portion plate guide">
@@ -112,8 +108,7 @@ export function PortionPlate({ activeProtocols }: PortionPlateProps) {
       </header>
 
       <div className="flex flex-col items-center">
-        <svg viewBox="0 0 300 300" role="img" aria-labelledby={descId} className="h-auto w-full max-w-[340px]">
-          <title id={descId}>Plate composition: {srDescription}</title>
+        <svg viewBox="0 0 300 300" role="group" aria-label="Plate sections" className="h-auto w-full max-w-[340px]">
           <defs>
             <radialGradient id="plateShade" cx="50%" cy="42%" r="60%">
               <stop offset="0%" stopColor="var(--plate-empty)" />
@@ -133,7 +128,7 @@ export function PortionPlate({ activeProtocols }: PortionPlateProps) {
                 <path
                   d={slicePath(150, 150, 124, s.start, s.end)}
                   fill={s.colorVar}
-                  fillOpacity={isSelected ? 0.95 : 0.78}
+                  fillOpacity={isSelected ? 1 : 0.92}
                   stroke="var(--bg-surface)"
                   strokeWidth="5"
                   className="cursor-pointer transition-opacity"

@@ -21,8 +21,8 @@ export function Logo({ size = 32, showBeam = true }: LogoProps) {
     >
       {showBeam && (
         <>
-          <path d="M24 15 L4 7 L4 14 Z" fill="var(--gold)" opacity="0.85" />
-          <path d="M24 15 L44 7 L44 14 Z" fill="var(--gold)" opacity="0.85" />
+          <path d="M24 15 L4 7 L4 14 Z" fill="var(--on-dark-highlight)" opacity="0.85" />
+          <path d="M24 15 L44 7 L44 14 Z" fill="var(--on-dark-highlight)" opacity="0.85" />
         </>
       )}
       <path
@@ -34,7 +34,7 @@ export function Logo({ size = 32, showBeam = true }: LogoProps) {
       />
       <rect x="21.2" y="24" width="5.6" height="3" fill="var(--accent)" />
       <rect x="21.7" y="33" width="4.6" height="3" fill="var(--accent)" />
-      <rect x="20.5" y="13" width="7" height="5" fill="var(--gold)" />
+      <rect x="20.5" y="13" width="7" height="5" fill="var(--on-dark-highlight)" />
       <path d="M19 13 L24 8 L29 13 Z" fill="var(--on-navy)" />
       <rect x="17" y="42" width="14" height="2.5" rx="0.6" fill="var(--on-navy)" />
       <circle cx="24" cy="15.5" r="1.6" fill="var(--on-navy)" />
